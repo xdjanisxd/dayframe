@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+app_dir=$(dirname -- "$(readlink -f -- "$0")")
+if [ -x "$app_dir/.venv/bin/python" ]; then
+    exec "$app_dir/.venv/bin/python" "$app_dir/takvim.py" "$@"
+fi
+exec python3 "$app_dir/takvim.py" "$@"
